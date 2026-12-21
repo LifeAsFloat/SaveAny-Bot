@@ -150,14 +150,12 @@
 &lt;li>&lt;code>--write-sub&lt;/code>: 下载字幕&lt;/li>
 &lt;li>&lt;code>--write-thumbnail&lt;/code>: 下载缩略图&lt;/li>
 &lt;/ul>
-&lt;p>出于安全考虑，以下会执行程序、加载外部配置或读写任意文件的参数会被拒绝：&lt;code>--exec&lt;/code>、&lt;code>--exec-before-download&lt;/code>、&lt;code>--config-location&lt;/code>、&lt;code>--load-info-json&lt;/code>、&lt;code>--batch-file&lt;/code>、&lt;code>--downloader&lt;/code>、&lt;code>--external-downloader&lt;/code>、&lt;code>--paths&lt;/code>、&lt;code>--cache-dir&lt;/code>、&lt;code>--postprocessor-args&lt;/code>、&lt;code>--netrc-cmd&lt;/code>、&lt;code>--plugin-dirs&lt;/code>、&lt;code>--update&lt;/code> 等。&lt;/p>
+&lt;p>出于安全考虑，以下会执行程序、加载外部配置或读写任意文件的参数会被拒绝：&lt;code>--exec&lt;/code>、&lt;code>--exec-before-download&lt;/code>、&lt;code>--config-location&lt;/code>、&lt;code>--load-info-json&lt;/code>、&lt;code>--batch-file&lt;/code>、&lt;code>--downloader&lt;/code>、&lt;code>--external-downloader&lt;/code>、&lt;code>--paths&lt;/code>、&lt;code>--cache-dir&lt;/code>、&lt;code>--postprocessor-args&lt;/code>、&lt;code>--netrc-cmd&lt;/code>、&lt;code>--plugin-dirs&lt;/code>、&lt;code>--update&lt;/code> 等。&lt;code>--proxy&lt;/code>、&lt;code>--cookies&lt;/code> 和 &lt;code>--netrc&lt;/code> 同样会被拒绝；代理请在设置中配置（见下文）。&lt;/p>
 &lt;h2 id="文件命名">
  文件命名
  &lt;a class="anchor" href="#%e6%96%87%e4%bb%b6%e5%91%bd%e5%90%8d">#&lt;/a>
 &lt;/h2>
-&lt;p>下载文件默认按视频标题命名（&lt;code>%(title)s.%(ext)s&lt;/code>），保存到你选择的存储目录。可以传入 yt-dlp 输出模板自定义文件名：&lt;/p>
-&lt;div class="highlight">&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;">&lt;code class="language-bash" data-lang="bash">&lt;span style="display:flex;">&lt;span>/download https://www.youtube.com/watch?v&lt;span style="color:#f92672">=&lt;/span>dQw4w9WgXcQ -o &lt;span style="color:#e6db74">&amp;#34;%(uploader)s - %(title)s.%(ext)s&amp;#34;&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>只使用 &lt;code>-o/--output&lt;/code> 的模板部分：下载目录始终由 Bot 管理，模板中的相对路径会创建在该目录下，并保留到存储路径中。如需修改所有下载的默认命名，请在 &lt;a href="../deployment/configuration">&lt;code>[ytdlp]&lt;/code> 配置&lt;/a>中设置 &lt;code>filename_template&lt;/code>；其中的 &lt;code>restrict_filenames&lt;/code> 会将文件名限制为 ASCII，去掉非拉丁字符、空格和 &lt;code>&amp;amp;&lt;/code>。&lt;/p></description></item><item><title>存储间传输</title><link>https://sabot.unv.app/usage/transfer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/transfer/</guid><description>&lt;h1 id="存储间传输">
+&lt;p>下载文件默认按视频标题命名，标题截断至 200 字节以免超出文件名长度限制（&lt;code>%(title).200B.%(ext)s&lt;/code>），保存到你选择的存储目录。可以传入 yt-dlp 输出模板自定义文件名：&lt;/p></description></item><item><title>存储间传输</title><link>https://sabot.unv.app/usage/transfer/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/transfer/</guid><description>&lt;h1 id="存储间传输">
  存储间传输
  &lt;a class="anchor" href="#%e5%ad%98%e5%82%a8%e9%97%b4%e4%bc%a0%e8%be%93">#&lt;/a>
 &lt;/h1>
@@ -201,7 +199,7 @@
 &lt;/h1>
 &lt;p>除 Telegram 文件外，Bot 还可通过内置解析器或 JavaScript 插件转存第三方网站内容。&lt;/p>
 &lt;blockquote>
-&lt;p>编写与贡献解析器请参阅&lt;a href="../contribute">相关文档&lt;/a>。&lt;/p>&lt;/blockquote>
+&lt;p>编写与贡献解析器请参阅&lt;a href="../../contribute">相关文档&lt;/a>。&lt;/p>&lt;/blockquote>
 &lt;p>向 Bot 发送符合解析器要求的链接。内置解析器：&lt;/p>
 &lt;ul>
 &lt;li>Twitter&lt;/li>
@@ -230,7 +228,7 @@
 &lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> }
 &lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span> },
 &lt;/span>&lt;/span>&lt;span style="display:flex;">&lt;span>})
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>apiVersion&lt;/code> 是插件 ABI 版本，与插件自身的 &lt;code>version&lt;/code> 独立。当前 ABI 为 &lt;code>&amp;quot;1&amp;quot;&lt;/code>，其他值会被拒绝。可用全局对象为 &lt;code>console&lt;/code>、&lt;code>ghttp&lt;/code>（&lt;code>get&lt;/code>、&lt;code>getJSON&lt;/code>、&lt;code>head&lt;/code>）和 &lt;code>playwright&lt;/code>。&lt;code>parse&lt;/code> 返回 &lt;code>Item&lt;/code>，其中 &lt;code>resources&lt;/code> 支持 &lt;code>url&lt;/code>、&lt;code>filename&lt;/code>，以及可选的 &lt;code>mime_type&lt;/code>、&lt;code>extension&lt;/code>、&lt;code>size&lt;/code>、&lt;code>hash&lt;/code>、&lt;code>headers&lt;/code>、&lt;code>extra&lt;/code>。&lt;/p></description></item><item><title>文件命名与重名策略</title><link>https://sabot.unv.app/usage/config/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/config/</guid><description>&lt;h1 id="文件命名与重名策略">
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>apiVersion&lt;/code> 是插件 ABI 版本，与插件自身的 &lt;code>version&lt;/code> 独立。当前 ABI 为 &lt;code>&amp;quot;1&amp;quot;&lt;/code>，其他值会被拒绝。可用全局对象为 &lt;code>console&lt;/code>、&lt;code>ghttp&lt;/code>（&lt;code>get&lt;/code>、&lt;code>getJSON&lt;/code>、&lt;code>postJSON&lt;/code>、&lt;code>head&lt;/code>）和 &lt;code>playwright&lt;/code>。&lt;code>parse&lt;/code> 返回 &lt;code>Item&lt;/code>，其中 &lt;code>resources&lt;/code> 支持 &lt;code>url&lt;/code>、&lt;code>filename&lt;/code>，以及可选的 &lt;code>mime_type&lt;/code>、&lt;code>extension&lt;/code>、&lt;code>size&lt;/code>、&lt;code>hash&lt;/code>、&lt;code>headers&lt;/code>、&lt;code>extra&lt;/code>。&lt;/p></description></item><item><title>文件命名与重名策略</title><link>https://sabot.unv.app/usage/config/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/config/</guid><description>&lt;h1 id="文件命名与重名策略">
  文件命名与重名策略
  &lt;a class="anchor" href="#%e6%96%87%e4%bb%b6%e5%91%bd%e5%90%8d%e4%b8%8e%e9%87%8d%e5%90%8d%e7%ad%96%e7%95%a5">#&lt;/a>
 &lt;/h1>
@@ -246,6 +244,7 @@
 &lt;li>&lt;strong>静默模式&lt;/strong>：直接保存到默认位置，不再每次询问&lt;/li>
 &lt;li>&lt;strong>默认存储&lt;/strong>：选择静默模式和无规则匹配时使用的默认存储及目录&lt;/li>
 &lt;li>&lt;strong>文件名模板&lt;/strong>：查看当前模板与 &lt;code>/template&lt;/code> 用法&lt;/li>
+&lt;li>&lt;strong>连续转发合批&lt;/strong>：将短时间窗口内连续发送/转发的媒体合并为同一批次并保存到同一个新建子目录（默认关闭）&lt;/li>
 &lt;/ul>
 &lt;p>设置按用户分别保存，对该用户后续所有的保存与转存任务生效。&lt;/p>
 &lt;h3 id="文件名策略">
@@ -310,17 +309,11 @@
 
 &lt;/blockquote>
 
-&lt;h2 id="template--自定义文件名模板">
- &lt;code>/template&lt;/code> — 自定义文件名模板
- &lt;a class="anchor" href="#template--%e8%87%aa%e5%ae%9a%e4%b9%89%e6%96%87%e4%bb%b6%e5%90%8d%e6%a8%a1%e6%9d%bf">#&lt;/a>
-&lt;/h2>
-&lt;p>当文件名策略设置为 &lt;code>自定义模板&lt;/code> 时, SaveAny-Bot 会用 &lt;code>/template&lt;/code> 配置的模板来渲染所保存文件的文件名.&lt;/p>
-&lt;pre tabindex="0">&lt;code>/template [模板]
-&lt;/code>&lt;/pre>&lt;ul>
-&lt;li>不带参数运行 &lt;code>/template&lt;/code> 会显示当前模板以及帮助说明&lt;/li>
-&lt;li>带模板字符串运行则会把它设为你的文件名模板&lt;/li>
-&lt;/ul>
-&lt;p>模板使用 Go &lt;a href="https://pkg.go.dev/text/template">&lt;code>text/template&lt;/code>&lt;/a> 语法. 可用变量如下:&lt;/p></description></item><item><title>HTTP API</title><link>https://sabot.unv.app/usage/api/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/api/</guid><description>&lt;h1 id="http-api">
+&lt;h3 id="连续转发合批">
+ 连续转发合批
+ &lt;a class="anchor" href="#%e8%bf%9e%e7%bb%ad%e8%bd%ac%e5%8f%91%e5%90%88%e6%89%b9">#&lt;/a>
+&lt;/h3>
+&lt;p>在 &lt;code>/config&lt;/code> 或 Web 控制台的 &lt;strong>用户&lt;/strong> 页面中开启 &lt;strong>连续转发合批&lt;/strong> 后，该用户在 &lt;code>media_group_timeout&lt;/code> 时间窗口内连续发送或转发的所有媒体（即使 Telegram 将部分相册的图片和视频拆成独立消息或不同的 &lt;code>GroupedID&lt;/code>）都会合并为同一个批次：&lt;/p></description></item><item><title>HTTP API</title><link>https://sabot.unv.app/usage/api/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://sabot.unv.app/usage/api/</guid><description>&lt;h1 id="http-api">
  HTTP API
  &lt;a class="anchor" href="#http-api">#&lt;/a>
 &lt;/h1>
